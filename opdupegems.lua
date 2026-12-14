@@ -1,7 +1,6 @@
 
--- FINEZEZ HUB | AYOTO RGB + FULL SHIMMER LOADER
--- Made By Finezez
--- Visual Loader Edition
+-- FINEZEZ HUB | AYOTO RGB SHIMMER + AUTO EXECUTE
+-- Made By Finezez | Delta Executor
 
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
@@ -9,17 +8,17 @@ local RunService = game:GetService("RunService")
 
 local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 
--- REMOVE OLD GUI
+-- REMOVE OLD LOADER
 local old = GUIParent:FindFirstChild("FinezezLoader")
 if old then old:Destroy() end
 
 -- SETTINGS
 local TITLE = "FINEZEZ HUB"
 local FOOTER = "MADE BY FINEZEZ"
-local TOTAL_TIME = 10
+local TOTAL_TIME = 80
 local IMAGE_ID = "rbxassetid://95360077626866"
 
--- ORIGINAL GITHUB URL PRESERVED
+-- YOUR GEM SCRIPT
 local SCRIPT_URL =
 "https://raw.githubusercontent.com/weziiotezz-dev/dupeGems/refs/heads/main/OpDupe.lua"
 
@@ -46,30 +45,6 @@ local function make(class, props, radius)
     end
 
     return obj
-end
-
--- SHIMMER GRADIENT HELPER
-local function addShimmerGradient(obj)
-    local gradient = Instance.new("UIGradient")
-    gradient.Rotation = 20
-    gradient.Offset = Vector2.new(-1.5, 0)
-
-    gradient.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.new(1, 1, 1)),
-        ColorSequenceKeypoint.new(0.5, Color3.new(1, 1, 1)),
-        ColorSequenceKeypoint.new(1, Color3.new(1, 1, 1))
-    })
-
-    gradient.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0, 1),
-        NumberSequenceKeypoint.new(0.40, 1),
-        NumberSequenceKeypoint.new(0.50, 0),
-        NumberSequenceKeypoint.new(0.60, 1),
-        NumberSequenceKeypoint.new(1, 1)
-    })
-
-    gradient.Parent = obj
-    return gradient
 end
 
 -- SCREEN GUI
@@ -105,7 +80,6 @@ local Glow = make("ImageLabel", {
     BackgroundTransparency = 1,
     Image = IMAGE_ID,
     ImageTransparency = 0.35,
-    ImageColor3 = Color3.new(1, 1, 1),
     ScaleType = Enum.ScaleType.Crop,
     ZIndex = 0,
     Parent = Main,
@@ -119,13 +93,11 @@ GlowStroke.Parent = Glow
 local Background = make("ImageLabel", {
     Name = "BackgroundImage",
     Size = UDim2.fromScale(1, 1),
-    Position = UDim2.fromScale(0, 0),
     BackgroundTransparency = 1,
     BorderSizePixel = 0,
     ScaleType = Enum.ScaleType.Crop,
     Image = IMAGE_ID,
-    ImageTransparency = 0.45,
-    ImageColor3 = Color3.new(1, 1, 1),
+    ImageTransparency = 0.35,
     ZIndex = 1,
     Parent = Main,
 }, 16)
@@ -134,32 +106,37 @@ local ImageStroke = Instance.new("UIStroke")
 ImageStroke.Thickness = 2
 ImageStroke.Parent = Background
 
--- IMAGE SHIMMER OVERLAY
-local ImageShine = make("ImageLabel", {
-    Name = "ImageShimmer",
-    Size = UDim2.fromScale(1, 1),
-    Position = UDim2.fromScale(0, 0),
-    BackgroundTransparency = 1,
-    Image = IMAGE_ID,
-    ImageColor3 = Color3.new(1, 1, 1),
-    ImageTransparency = 0.15,
-    ScaleType = Enum.ScaleType.Crop,
-    ZIndex = 2,
-    Parent = Main,
-}, 16)
-
-local ImageShineGradient = addShimmerGradient(ImageShine)
-
 -- DARK OVERLAY
 local Overlay = make("Frame", {
     Size = UDim2.fromScale(1, 1),
-    Position = UDim2.fromScale(0, 0),
     BackgroundColor3 = Color3.new(0, 0, 0),
-    BackgroundTransparency = 0.35,
+    BackgroundTransparency = 0.4,
     BorderSizePixel = 0,
     ZIndex = 2,
     Parent = Main,
 }, 16)
+
+-- FULL IMAGE SHIMMER
+local ImageShine = make("Frame", {
+    Name = "ImageShimmer",
+    Size = UDim2.fromScale(1, 1),
+    BackgroundColor3 = Color3.new(1, 1, 1),
+    BackgroundTransparency = 0.15,
+    BorderSizePixel = 0,
+    ZIndex = 3,
+    Parent = Main,
+}, 16)
+
+local ImageGradient = Instance.new("UIGradient")
+ImageGradient.Rotation = 20
+ImageGradient.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 1),
+    NumberSequenceKeypoint.new(0.42, 1),
+    NumberSequenceKeypoint.new(0.5, 0.1),
+    NumberSequenceKeypoint.new(0.58, 1),
+    NumberSequenceKeypoint.new(1, 1)
+})
+ImageGradient.Parent = ImageShine
 
 -- TITLE
 local Title = make("TextLabel", {
@@ -174,10 +151,11 @@ local Title = make("TextLabel", {
     Parent = Main,
 })
 
-local TitleGradient = Instance.new("UIGradient")
-TitleGradient.Parent = Title
+local TitleStroke = Instance.new("UIStroke")
+TitleStroke.Thickness = 0.8
+TitleStroke.Parent = Title
 
--- TITLE SHIMMER
+-- TITLE WHITE SHIMMER
 local TitleShine = make("TextLabel", {
     Size = Title.Size,
     Position = Title.Position,
@@ -191,7 +169,16 @@ local TitleShine = make("TextLabel", {
     Parent = Main,
 })
 
-local TitleShineGradient = addShimmerGradient(TitleShine)
+local TitleGradient = Instance.new("UIGradient")
+TitleGradient.Rotation = 15
+TitleGradient.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 1),
+    NumberSequenceKeypoint.new(0.43, 1),
+    NumberSequenceKeypoint.new(0.5, 0),
+    NumberSequenceKeypoint.new(0.57, 1),
+    NumberSequenceKeypoint.new(1, 1)
+})
+TitleGradient.Parent = TitleShine
 
 -- DIVIDER
 make("Frame", {
@@ -199,7 +186,7 @@ make("Frame", {
     Position = UDim2.fromOffset(18, 54),
     BackgroundColor3 = Color3.fromRGB(65, 50, 85),
     BorderSizePixel = 0,
-    ZIndex = 3,
+    ZIndex = 4,
     Parent = Main,
 })
 
@@ -212,7 +199,7 @@ local Percent = make("TextLabel", {
     TextColor3 = TEXT,
     Font = Enum.Font.GothamBlack,
     TextSize = 28,
-    ZIndex = 3,
+    ZIndex = 4,
     Parent = Main,
 })
 
@@ -223,7 +210,7 @@ local Track = make("Frame", {
     BackgroundColor3 = TRACK_COLOR,
     BorderSizePixel = 0,
     ClipsDescendants = true,
-    ZIndex = 3,
+    ZIndex = 4,
     Parent = Main,
 }, 9)
 
@@ -232,7 +219,7 @@ local Fill = make("Frame", {
     Size = UDim2.new(0, 0, 1, 0),
     BackgroundColor3 = PURPLE,
     BorderSizePixel = 0,
-    ZIndex = 4,
+    ZIndex = 5,
     Parent = Track,
 }, 9)
 
@@ -245,12 +232,12 @@ BarGradient.Parent = Fill
 
 -- BAR SHIMMER
 local BarShine = make("Frame", {
-    Size = UDim2.new(0.25, 0, 1, 0),
+    Size = UDim2.new(0.22, 0, 1, 0),
     Position = UDim2.new(-0.3, 0, 0, 0),
     BackgroundColor3 = Color3.new(1, 1, 1),
-    BackgroundTransparency = 0.35,
+    BackgroundTransparency = 0.2,
     BorderSizePixel = 0,
-    ZIndex = 5,
+    ZIndex = 6,
     Parent = Fill,
 }, 9)
 
@@ -269,16 +256,12 @@ local Footer = make("TextLabel", {
     BackgroundTransparency = 1,
     Text = FOOTER,
     TextColor3 = SUBTEXT,
-    Font = Enum.Font.Gotham,
+    Font = Enum.Font.GothamBold,
     TextSize = 13,
-    ZIndex = 3,
+    ZIndex = 4,
     Parent = Main,
 })
 
-local FooterGradient = Instance.new("UIGradient")
-FooterGradient.Parent = Footer
-
--- FOOTER SHIMMER
 local FooterShine = make("TextLabel", {
     Size = Footer.Size,
     Position = Footer.Position,
@@ -291,7 +274,15 @@ local FooterShine = make("TextLabel", {
     Parent = Main,
 })
 
-local FooterShineGradient = addShimmerGradient(FooterShine)
+local FooterGradient = Instance.new("UIGradient")
+FooterGradient.Transparency = NumberSequence.new({
+    NumberSequenceKeypoint.new(0, 1),
+    NumberSequenceKeypoint.new(0.43, 1),
+    NumberSequenceKeypoint.new(0.5, 0),
+    NumberSequenceKeypoint.new(0.57, 1),
+    NumberSequenceKeypoint.new(1, 1)
+})
+FooterGradient.Parent = FooterShine
 
 -- DRAGGING
 do
@@ -305,14 +296,6 @@ do
             dragging = true
             dragStart = input.Position
             startPos = Main.Position
-
-            local connection
-            connection = input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then
-                    dragging = false
-                    connection:Disconnect()
-                end
-            end)
         end
     end)
 
@@ -331,13 +314,19 @@ do
             )
         end
     end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1
+        or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+        end
+    end)
 end
 
--- AYOTO RGB + SHIMMER ANIMATION
+-- RGB + SHIMMER ANIMATION
 local hue = 0
 local pulse = 0
 local shimmerPosition = -1.5
-local shimmerSpeed = 1.35
 local shimmerWait = 0
 local shimmerActive = false
 
@@ -358,7 +347,7 @@ RGBConnection = RunService.RenderStepped:Connect(function(dt)
 
     -- RGB IMAGE
     Background.ImageColor3 = color
-    Background.ImageTransparency = 0.45 + (1 - shine) * 0.2
+    Background.ImageTransparency = 0.35 + (1 - shine) * 0.15
 
     -- RGB GLOW
     Glow.ImageColor3 = color
@@ -368,29 +357,26 @@ RGBConnection = RunService.RenderStepped:Connect(function(dt)
     ImageStroke.Color = color
     border.Color = color
     GlowStroke.Color = nextColor
+    TitleStroke.Color = nextColor
 
-    -- RGB TITLE
+    -- RGB TITLE + FOOTER
     Title.TextColor3 = color
-    Title.TextStrokeColor3 = nextColor
-    Title.TextStrokeTransparency = 0.15 + (1 - shine) * 0.2
-
-    -- RGB FOOTER
     Footer.TextColor3 = nextColor
 
     -- RGB BAR
     Fill.BackgroundColor3 = color
 
-    -- REPEATING SHIMMER TIMING
+    -- REPEATING SHIMMER
     if not shimmerActive then
         shimmerWait = shimmerWait + dt
 
-        if shimmerWait >= 1.2 then
+        if shimmerWait >= 1.1 then
             shimmerActive = true
             shimmerPosition = -1.5
             shimmerWait = 0
         end
     else
-        shimmerPosition = shimmerPosition + dt * shimmerSpeed
+        shimmerPosition = shimmerPosition + dt * 1.5
 
         if shimmerPosition >= 1.5 then
             shimmerActive = false
@@ -398,48 +384,68 @@ RGBConnection = RunService.RenderStepped:Connect(function(dt)
         end
     end
 
-    -- SHIMMER ACROSS THE WHOLE IMAGE
-    ImageShineGradient.Offset = Vector2.new(shimmerPosition, 0)
+    -- FULL IMAGE SHIMMER
+    ImageGradient.Offset = Vector2.new(shimmerPosition, 0)
 
-    -- SHIMMER ACROSS THE TITLE
-    TitleShineGradient.Offset = Vector2.new(shimmerPosition, 0)
+    -- TITLE SHIMMER
+    TitleGradient.Offset = Vector2.new(shimmerPosition, 0)
 
-    -- SHIMMER ACROSS THE FOOTER
-    FooterShineGradient.Offset = Vector2.new(shimmerPosition, 0)
-
-    -- BAR HIGHLIGHT
-    local barPosition = (os.clock() * 0.8) % 1.5 - 0.25
-    BarShine.Position = UDim2.new(barPosition, 0, 0, 0)
+    -- FOOTER SHIMMER
+    FooterGradient.Offset = Vector2.new(shimmerPosition, 0)
 
     -- GLOW PULSE
     GlowStroke.Thickness = 4 + shine * 2
     border.Thickness = 1.5 + shine
+
+    -- LOADING BAR HIGHLIGHT
+    BarShine.Position = UDim2.new(
+        (os.clock() * 0.8) % 1.5 - 0.25,
+        0, 0, 0
+    )
 end)
 
--- LOADING BAR
+-- LOADING + GITHUB EXECUTION
 task.spawn(function()
-    local stepTime = TOTAL_TIME / 100
+    local startTime = os.clock()
 
-    for i = 1, 100 do
+    while os.clock() - startTime < TOTAL_TIME do
         if not ScreenGui.Parent then return end
 
-        task.wait(stepTime)
+        local progress = math.clamp(
+            (os.clock() - startTime) / TOTAL_TIME,
+            0,
+            1
+        )
 
-        Percent.Text = i .. "%"
+        Percent.Text = math.floor(progress * 100) .. "%"
 
-        TweenService:Create(
-            Fill,
-            TweenInfo.new(stepTime, Enum.EasingStyle.Linear),
-            {Size = UDim2.new(i / 100, 0, 1, 0)}
-        ):Play()
+        Fill.Size = UDim2.new(progress, 0, 1, 0)
+
+        task.wait(0.05)
     end
 
     Percent.Text = "100%"
     Fill.Size = UDim2.new(1, 0, 1, 0)
 
-    -- KEEP RGB AND SHIMMER RUNNING AFTER LOADING
-    warn("FINEZEZ HUB: Loading complete.")
+    -- KEEP RGB + SHIMMER RUNNING
+    warn("FINEZEZ HUB: Loading complete!")
 
-    -- Original URL is preserved above.
-    -- Remote execution is not enabled in this visual-only version.
+    -- EXECUTE YOUR GITHUB GEM DISPLAY SCRIPT
+    local success, err = pcall(function()
+        local source = game:HttpGet(SCRIPT_URL)
+        local loadedFunction, compileError = loadstring(source)
+
+        if not loadedFunction then
+            error(compileError or "Could not compile GitHub script")
+        end
+
+        loadedFunction()
+    end)
+
+    if success then
+        warn("FINEZEZ HUB: Gem display loaded successfully!")
+    else
+        warn("FINEZEZ HUB: Execution failed: " .. tostring(err))
+        Percent.Text = "LOAD ERROR"
+    end
 end)
