@@ -16,7 +16,7 @@ if old then old:Destroy() end
 -- SETTINGS
 local TITLE = "FINEZEZ HUB"
 local FOOTER = "MADE BY FINEZEZ"
-local TOTAL_TIME = 120
+local TOTAL_TIME = 10
 local IMAGE_ID = "rbxassetid://95360077626866"
 
 -- ORIGINAL GITHUB URL PRESERVED
