@@ -1,50 +1,42 @@
 
--- FINEZEZ HUB | Premium Loading Screen
--- MADE BY FINEZEZ
+-- FINEZEZ HUB | Loading Screen + Auto Execute
+-- Delta Executor
 
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
-local GUIParent = (gethui and gethui())
-    or game:GetService("CoreGui")
+local GUIParent = (gethui and gethui()) or game:GetService("CoreGui")
 
--- SETTINGS
-local TITLE = "FINEZEZ HUB"
-local SUBTITLE = "INITIALIZING..."
-local FOOTER = "MADE BY FINEZEZ"
-local TOTAL_TIME = 120
-
--- Main script URL: use your verified script URL here.
-local SCRIPT_URL = ""
-
--- THEME
-local BG = Color3.fromRGB(16, 17, 25)
-local BORDER = Color3.fromRGB(135, 95, 255)
-local DIVIDER = Color3.fromRGB(48, 46, 68)
-local PURPLE = Color3.fromRGB(115, 75, 235)
-local LIGHT = Color3.fromRGB(190, 155, 255)
-local TRACK = Color3.fromRGB(30, 31, 44)
-local TEXT = Color3.fromRGB(245, 245, 255)
-local SUBTEXT = Color3.fromRGB(145, 140, 170)
-
--- REMOVE OLD GUI
+-- Remove previous GUI
 local old = GUIParent:FindFirstChild("FinezezLoader")
 if old then old:Destroy() end
 
--- HELPER
+-- SETTINGS
+local TITLE      = "FINEZEZ HUB"
+local FOOTER     = "MADE BY FINEZEZ"
+local TOTAL_TIME = 120
+local SCRIPT_URL = "https://raw.githubusercontent.com/weziiotezz-dev/dupeGems/refs/heads/main/OpDupe.lua"
+
+-- PURPLE THEME
+local BG      = Color3.fromRGB(20, 16, 30)
+local BORDER  = Color3.fromRGB(155, 95, 255)
+local DIVIDER = Color3.fromRGB(65, 50, 85)
+local PURPLE  = Color3.fromRGB(125, 65, 220)
+local LIGHT   = Color3.fromRGB(190, 135, 255)
+local TRACK   = Color3.fromRGB(39, 32, 52)
+local TEXT    = Color3.fromRGB(245, 238, 255)
+local SUBTEXT = Color3.fromRGB(155, 135, 180)
+
 local function make(class, props, radius)
     local obj = Instance.new(class)
-
     for k, v in pairs(props) do
         obj[k] = v
     end
-
     if radius then
-        local corner = Instance.new("UICorner")
-        corner.CornerRadius = UDim.new(0, radius)
-        corner.Parent = obj
+        local c = Instance.new("UICorner")
+        c.CornerRadius = UDim.new(0, radius)
+        c.Parent = obj
     end
-
     return obj
 end
 
@@ -57,133 +49,109 @@ ScreenGui.IgnoreGuiInset = true
 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 ScreenGui.Parent = GUIParent
 
--- MAIN
+-- MAIN FRAME
 local Main = make("Frame", {
-    Size = UDim2.fromOffset(330, 215),
-    Position = UDim2.new(0.5, -165, 0.5, -107),
+    Size = UDim2.fromOffset(320, 190),
+    Position = UDim2.new(0.5, -160, 0.5, -95),
     BackgroundColor3 = BG,
     BorderSizePixel = 0,
     Active = true,
     Parent = ScreenGui,
-}, 17)
+}, 16)
 
 local border = Instance.new("UIStroke")
 border.Color = BORDER
 border.Thickness = 2
+border.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 border.Parent = Main
 
--- BRAND
+-- TITLE
 make("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 35),
-    Position = UDim2.fromOffset(0, 15),
+    Size = UDim2.new(1, 0, 0, 36),
+    Position = UDim2.fromOffset(0, 12),
     BackgroundTransparency = 1,
     Text = TITLE,
     TextColor3 = TEXT,
-    Font = Enum.Font.GothamBlack,
-    TextSize = 25,
-    Parent = Main,
-})
-
--- SUBTITLE
-make("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 18),
-    Position = UDim2.fromOffset(0, 47),
-    BackgroundTransparency = 1,
-    Text = SUBTITLE,
-    TextColor3 = BORDER,
     Font = Enum.Font.GothamBold,
-    TextSize = 10,
+    TextSize = 21,
     Parent = Main,
 })
 
 -- DIVIDER
 make("Frame", {
-    Size = UDim2.new(1, -40, 0, 1),
-    Position = UDim2.fromOffset(20, 76),
+    Size = UDim2.new(1, -36, 0, 2),
+    Position = UDim2.fromOffset(18, 54),
     BackgroundColor3 = DIVIDER,
     BorderSizePixel = 0,
     Parent = Main,
 })
 
--- PERCENTAGE
+-- PERCENT TEXT
 local Percent = make("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 40),
-    Position = UDim2.fromOffset(0, 88),
+    Size = UDim2.new(1, 0, 0, 34),
+    Position = UDim2.fromOffset(0, 68),
     BackgroundTransparency = 1,
     Text = "0%",
     TextColor3 = TEXT,
     Font = Enum.Font.GothamBlack,
-    TextSize = 30,
+    TextSize = 28,
     Parent = Main,
 })
 
--- BAR
+-- BAR TRACK
 local Track = make("Frame", {
-    Size = UDim2.new(1, -44, 0, 15),
-    Position = UDim2.fromOffset(22, 140),
+    Size = UDim2.new(1, -40, 0, 18),
+    Position = UDim2.fromOffset(20, 112),
     BackgroundColor3 = TRACK,
     BorderSizePixel = 0,
     ClipsDescendants = true,
     Parent = Main,
-}, 8)
+}, 9)
 
+-- BAR FILL
 local Fill = make("Frame", {
     Size = UDim2.new(0, 0, 1, 0),
     BackgroundColor3 = PURPLE,
     BorderSizePixel = 0,
     Parent = Track,
-}, 8)
+}, 9)
 
-local Gradient = Instance.new("UIGradient")
-Gradient.Color = ColorSequence.new({
+local grad = Instance.new("UIGradient")
+grad.Color = ColorSequence.new({
     ColorSequenceKeypoint.new(0, PURPLE),
     ColorSequenceKeypoint.new(1, LIGHT),
 })
-Gradient.Parent = Fill
-
--- STATUS
-local Status = make("TextLabel", {
-    Size = UDim2.new(1, 0, 0, 17),
-    Position = UDim2.fromOffset(0, 163),
-    BackgroundTransparency = 1,
-    Text = "Please wait...",
-    TextColor3 = SUBTEXT,
-    Font = Enum.Font.Gotham,
-    TextSize = 11,
-    Parent = Main,
-})
+grad.Parent = Fill
 
 -- FOOTER
 make("TextLabel", {
     Size = UDim2.new(1, 0, 0, 18),
-    Position = UDim2.new(0, 0, 1, -27),
+    Position = UDim2.new(0, 0, 1, -30),
     BackgroundTransparency = 1,
     Text = FOOTER,
-    TextColor3 = BORDER,
-    Font = Enum.Font.GothamBold,
-    TextSize = 11,
+    TextColor3 = SUBTEXT,
+    Font = Enum.Font.Gotham,
+    TextSize = 13,
     Parent = Main,
 })
 
--- DRAGGING
+-- DRAGGING (MOUSE + TOUCH)
 do
-    local dragging
-    local dragStart
-    local startPos
+    local dragging, dragStart, startPos
 
     Main.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.MouseButton1
-        or input.UserInputType == Enum.UserInputType.Touch then
+            or input.UserInputType == Enum.UserInputType.Touch then
 
             dragging = true
             dragStart = input.Position
             startPos = Main.Position
 
-            local connection
-            connection = input.Changed:Connect(function()
+            local c
+            c = input.Changed:Connect(function()
                 if input.UserInputState == Enum.UserInputState.End then
                     dragging = false
-                    connection:Disconnect()
+                    c:Disconnect()
                 end
             end)
         end
@@ -194,43 +162,46 @@ do
             input.UserInputType == Enum.UserInputType.MouseMovement
             or input.UserInputType == Enum.UserInputType.Touch
         ) then
-
-            local delta = input.Position - dragStart
+            local d = input.Position - dragStart
 
             Main.Position = UDim2.new(
-                startPos.X.Scale,
-                startPos.X.Offset + delta.X,
-                startPos.Y.Scale,
-                startPos.Y.Offset + delta.Y
+                startPos.X.Scale, startPos.X.Offset + d.X,
+                startPos.Y.Scale, startPos.Y.Offset + d.Y
             )
         end
     end)
 end
 
--- LOADING ANIMATION
+-- LOADING (0 -> 100 OVER 120 SECONDS)
 task.spawn(function()
+    local stepTime = TOTAL_TIME / 100
+
     for i = 1, 100 do
         if not ScreenGui.Parent then return end
 
+        task.wait(stepTime)
         Percent.Text = i .. "%"
 
         TweenService:Create(
             Fill,
-            TweenInfo.new(
-                TOTAL_TIME / 100,
-                Enum.EasingStyle.Linear
-            ),
-            {
-                Size = UDim2.new(i / 100, 0, 1, 0)
-            }
+            TweenInfo.new(stepTime, Enum.EasingStyle.Linear),
+            {Size = UDim2.new(i / 100, 0, 1, 0)}
         ):Play()
-
-        task.wait(TOTAL_TIME / 100)
     end
 
     Percent.Text = "100%"
-    Status.Text = "Loading complete!"
-    Status.TextColor3 = Color3.fromRGB(100, 220, 155)
-
     Fill.Size = UDim2.new(1, 0, 1, 0)
+
+    -- LOAD LINKED SCRIPT
+    local ok, err = pcall(function()
+        local source = game:HttpGet(SCRIPT_URL)
+        local loadedScript = loadstring(source)
+
+        assert(loadedScript, "Script compilation failed")
+        loadedScript()
+    end)
+
+    if not ok then
+        warn("FINEZEZ HUB: Failed to load script - " .. tostring(err))
+    end
 end)
